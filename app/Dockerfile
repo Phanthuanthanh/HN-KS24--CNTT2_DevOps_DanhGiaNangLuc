@@ -11,8 +11,8 @@ RUN gradle dependencies --no-daemon || true
 COPY src ./src
 RUN gradle bootJar --no-daemon
 
-# Giai đoạn 2: Runtime chỉ chứa JRE 17 và tệp JAR
-FROM eclipse-temurin:17-jre-alpine
+# Giai đoạn 2: Runtime chỉ chứa JRE 17 gọn nhẹ và tệp JAR
+FROM bellsoft/liberica-openjre-alpine:17
 WORKDIR /app
 
 # Tạo group và user thường có UID 1001
