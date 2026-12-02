@@ -20,6 +20,9 @@ RUN addgroup -g 1001 -S appgroup && adduser -u 1001 -S appuser -G appgroup
 
 COPY --from=build --chown=appuser:appgroup /src/build/libs/shoplite.jar /app/shoplite.jar
 
+ARG APP_VERSION=dev
+ENV APP_VERSION=${APP_VERSION}
+
 USER appuser
 EXPOSE 8080
 
